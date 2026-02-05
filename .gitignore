@@ -1,0 +1,13 @@
+# Entorno virtual
+venv/
+
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Outputs generados por el ETL
+*.parquet
+*.csv
+
+# Variables de entorno
+.env
