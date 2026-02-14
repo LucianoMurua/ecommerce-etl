@@ -1,30 +1,43 @@
-# Mi Primer ETL con Python
+# Ecommerce ETL with Python
 
-## Descripción
-Pipeline ETL que procesa datos de e-commerce para generar métricas de ventas.
+## Description
+ETL pipeline that processes e-commerce data to generate sales metrics and business insights.
 
-## Cómo correr
+## How to Run
 ```bash
 pip install pandas pyarrow
 python etl.py
 ```
 
-## Decisiones de limpieza
-- **Nulos**: Verifiqué cada dataframe en busca de nulos. 
-df_ecommerce_categories: decidí rellenar con el valor por defecto cero (0) la columna parent_category_id ya que el 70% de los valores de esa columna eran nulos.
-df_ecommerce_orders: rellené los nulos de la columna promotion_id con cero (0), y rellené los nulos de la columna notes con "without note".
-- **Duplicados**: Verifiqué cada dataframe en busca de duplicados. No se detectaron.
-- **Tipos de datos**: Controlé los tipos de datos de cada dataframe para asegurarme de que fueran los correctos, de modo que luego me permitieran realizar las agregaciones y cálculos necesarios.
-df_ecommerce_categories: convertí la columna parent_category_id de float64 a int64.
-df_ecommerce_orders: convertí la columna promotion_id de float64 a int64.
-                     convertí la columna order_date de object a datetime64.
+## Data Cleaning Decisions
+- **Null Values**: 
+Each DataFrame was analyzed to detect missing values.
+- df_ecommerce_categories: The parent_category_id column was filled with the default value 0, since approximately 70% of its values were null.
+- df_ecommerce_orders: 
+  - Null values in promotion_id were filled with 0.
+  - Null values in notes were filled with "without note".
 
-## Output
-- `ventas_por_cliente.csv`: Total gastado y cantidad de órdenes por cliente.
-- `ventas_por_mes.csv`: Ventas totales por mes.
-- `orders_clean.csv`: Dataset limpio en formato csv.
-- `orders_clean.parquet`: Dataset limpio en formato optimizado.
+- **Duplicates**: All DataFrames were checked for duplicate records using primary key validation.
+No duplicates were detected.
 
-## Autor
-[Luciano Murua] - [04/02/2026]
+- **Data Types**: Data types were reviewed and adjusted to ensure proper aggregations and calculations.
+- df_ecommerce_categories: Converted parent_category_id from float64 to int64.
+- df_ecommerce_orders: 
+  - Converted promotion_id from float64 to int64.
+  - Converted order_date from object to datetime64.
+
+## Business Questions Answered
+1. Who are the top 5 customers by total spending?
+2. What is the best-selling product (by quantity)?
+3. How did sales evolve month over month?
+
+## Output Files
+- sales_by_customer.csv → Total amount spent and number of orders per customer
+- sales_by_month.csv → Total sales aggregated by month
+- orders_clean.csv → Cleaned dataset in CSV format
+- orders_clean.parquet → Cleaned dataset in optimized Parquet format
+
+## Author
+Luciano Murua
+February 4, 2026
 """
